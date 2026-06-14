@@ -15,8 +15,8 @@ jobs:
       - run:
           name: Run Postman Collection
           command: |
-            newman run postman/WeatherAPI.postman_collection.json \
-            -e postman/WeatherAPI.postman_environment.json
+            newman run /WeatherAPI.postman_collection.json \
+            -e /WeatherAPI.postman_environment.json
 
 workflows:
   version: 2
