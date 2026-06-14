@@ -10,13 +10,25 @@ jobs:
 
       - run:
           name: Install Newman
-          command: npm install newman
+          command: |
+            npm install newman
+            npm install newman-reporter-junitfull
 
       - run:
           name: Run Postman Collection
           command: |
+            mkdir -p test-results
+
             npx newman run WeatherAPITests.postman_collection.json \
-            -e WeatherAPI_EnvVariables.postman_environment.json
+            -e WeatherAPI_EnvVariables.postman_environment.json \
+            -r cli,junitfull \
+            --reporter-junitfull-export test-results/results.xml
+
+      - store_test_results:
+          path: test-results
+
+      - store_artifacts:
+          path: test-results
 
 workflows:
   version: 2
