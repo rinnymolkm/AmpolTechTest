@@ -15,8 +15,8 @@ jobs:
       - run:
           name: Run Postman Collection
           command: |
-            ./node_modules/.bin/newman run postman/WeatherAPI.postman_collection.json \
-            -e postman/WeatherAPI.postman_environment.json
+            ./node_modules/.bin/newman run WeatherAPITests.postman_collection.json \
+            -e WeatherAPI_EnvVariables.postman_environment.json
 
 workflows:
   version: 2
