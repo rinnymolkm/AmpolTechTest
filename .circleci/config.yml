@@ -10,13 +10,13 @@ jobs:
 
       - run:
           name: Install Newman
-          command: npm install -g newman
+          command: npm install newman
 
       - run:
           name: Run Postman Collection
           command: |
-            newman run /WeatherAPI.postman_collection.json \
-            -e /WeatherAPI.postman_environment.json
+            npx newman run WeatherAPITests.postman_collection.json \
+            -e WeatherAPI_EnvVariables.postman_environment.json
 
 workflows:
   version: 2
