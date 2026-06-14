@@ -1,0 +1,81 @@
+{
+  "info": {
+    "_postman_id": "7c00fa43-8426-47ee-960c-379e092d4156",
+    "name": "WeatherAPITests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "19722458",
+    "_collection_link": "https://go.postman.co/collection/19722458-7c00fa43-8426-47ee-960c-379e092d4156?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get_CurrentWeather",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Convert response to JSON",
+              "let response = pm.response.json();",
+              "",
+              "// Get temperature in Celsius from response",
+              "let temp_celsius = response.current.temp_c;",
+              "",
+              "// Store in environment variable",
+              "pm.environment.set(\"env_Celsius\", temp_celsius);",
+              "",
+              "// log to console",
+              "console.log(\"Temperature in Celsius: \", temp_celsius);",
+              "",
+              "//########### APITests   ###############",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response time is below 2000ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test(\"Response is valid JSON\", function () {",
+              "    pm.expect(function () { pm.response.json(); }).to.not.throw();",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/current.json?key={{apiKey}}&q={{location}}&aqi=no",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "current.json"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "{{apiKey}}"
+            },
+            {
+              "key": "q",
+              "value": "{{location}}"
+            },
+            {
+              "key": "aqi",
+              "value": "no"
+            }
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'https://api.weatherapi.com/v1/current.json?key=e98923efec874d93a2631415260406&q=Sydney&aqi=no' \\\n--header 'Cookie: weatherapiannon=Oy7rRVOeopDDGj8noAFv5gOXsArKbaIky9LF5elz6Jd6WxGPsyo-NdWrJ15T_E69UQIaLKoMqd8dabaYojEwVepmiF8U-Ye-04cLRrdToRumDQGkwhtbeCIDFtQYixQ_a5NRfA2'"
+      },
+      "response": []
+    }
+  ]
+}
